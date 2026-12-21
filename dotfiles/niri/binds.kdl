@@ -16,6 +16,7 @@ binds {
 
     Mod+Shift+F { fullscreen-window; }
     Mod+F { toggle-window-floating; }
+    Mod+Ctrl+F repeat=false { spawn "quickshell" "ipc" "call" "focusmode" "toggle"; }
     Mod+Q { close-window; }
     Mod+M repeat=false { spawn "quickshell" "ipc" "call" "controlcenter" "toggle"; }
     Mod+J repeat=false { spawn "quickshell" "ipc" "call" "topbar" "toggle"; }

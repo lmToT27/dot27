@@ -89,7 +89,7 @@ PanelWindow {
         opacity: root.pickerOpen ? 1 : 0
         scale: root.pickerOpen ? 1 : 0.9
         Behavior on opacity { NumberAnimation { duration: Appearance.animFast; easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: Appearance.animFast; easing.type: Easing.OutBack } }
+        Behavior on scale { NumberAnimation { duration: Appearance.animFast; easing.type: Appearance.popEasing } }
 
         FolderListModel {
             id: wallpaperFolder

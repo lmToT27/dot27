@@ -12,3 +12,6 @@ debug {
 }
 
 include optional=true "~/override/niri-local.kdl" // you can override my config by modifying this file
+
+// Last so focus mode also overrides local appearance rules while enabled.
+include optional=true "~/.local/state/dot27/focus-mode.kdl"

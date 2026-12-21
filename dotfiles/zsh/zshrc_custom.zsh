@@ -32,6 +32,10 @@ alias tree="eza --icons --tree"
 alias cat="bat --theme=\$BAT_THEME"
 alias rebuild-os="sudo nix flake update dot27 --flake /etc/nixos && sudo nixos-rebuild switch"
 
+function fastfetch() {
+    "$HOME/.local/bin/fastfetch-theme.sh" "$@"
+}
+
 export PATH="$HOME/.local/bin:$HOME/.dotnet:$HOME/.dotnet/tools:$HOME/go/bin:$HOME/.cargo/bin:$PATH"
 export UV_TOOL_BIN_DIR="$HOME/.cargo/bin" # .local/bin is dot27's scripts symlink, keep uv tools out of it
 
@@ -106,3 +110,10 @@ function sysclean() {
     sudo nix-store --optimise
     rm -rf ~/.cache/nix
 }
+
+# Show once per interactive terminal shell, including new tabs and splits.
+# Keep the flag unexported so child shells get their own startup display.
+if [[ -o interactive && -t 1 && -z ${ZSH_EXECUTION_STRING:-} && ${_DOT27_FASTFETCH_SHOWN:-0} != 1 ]]; then
+    typeset -g _DOT27_FASTFETCH_SHOWN=1
+    fastfetch
+fi

@@ -6,11 +6,12 @@ import Quickshell.Io
 QtObject {
     id: root
 
-    property bool open: true
+    property bool requestedOpen: true
+    readonly property bool open: requestedOpen && !FocusModeState.enabled
 
-    function toggle() { root.open = !root.open }
-    function show() { root.open = true }
-    function hide() { root.open = false }
+    function toggle() { if (!FocusModeState.enabled) root.requestedOpen = !root.requestedOpen }
+    function show() { if (!FocusModeState.enabled) root.requestedOpen = true }
+    function hide() { if (!FocusModeState.enabled) root.requestedOpen = false }
 
     readonly property IpcHandler ipc: IpcHandler {
         target: "topbar"

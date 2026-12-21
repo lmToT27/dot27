@@ -218,7 +218,7 @@ PanelWindow {
         opacity: root.listOpen ? 1 : 0
         scale: root.listOpen ? 1 : 0.9
         Behavior on opacity { NumberAnimation { duration: Appearance.animFast; easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: Appearance.animFast; easing.type: Easing.OutBack } }
+        Behavior on scale { NumberAnimation { duration: Appearance.animFast; easing.type: Appearance.popEasing } }
 
         Item {
             id: keyGrabber

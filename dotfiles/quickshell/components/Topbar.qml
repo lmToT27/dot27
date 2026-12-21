@@ -14,6 +14,7 @@ import "../services"
 // pills — gaps between them pass clicks through to the window below.
 PanelWindow {
     id: bar
+    visible: !FocusModeState.enabled
 
     anchors {
         top: true
@@ -55,11 +56,13 @@ PanelWindow {
             NumberAnimation { target: content; property: "y"; to: -content.height; duration: Appearance.popDuration; easing.type: Easing.OutCubic }
         }
 
-        Component.onCompleted: popIn.start()
+        Component.onCompleted: { if (TopbarState.open) popIn.start() }
 
         Connections {
             target: TopbarState
             function onOpenChanged() {
+                popIn.stop()
+                popOut.stop()
                 if (TopbarState.open) popIn.start(); else popOut.start()
             }
         }

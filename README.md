@@ -56,6 +56,7 @@ design conventions if you're editing `dotfiles/quickshell`.
 |---|---|
 | `Mod+Q` | Close window |
 | `Mod+F` | Toggle floating |
+| `Mod+Ctrl+F` | Toggle focus mode |
 | `Mod+Shift+F` | Fullscreen |
 | `Mod+Left` / `Mod+Right` | Focus column left/right |
 | `Mod+Shift+Left` / `Mod+Shift+Right` | Move column left/right |
@@ -80,6 +81,33 @@ design conventions if you're editing `dotfiles/quickshell`.
 
 ## Usage
 
+- **Fastfetch** (`fastfetch` in zsh) shows a compact, slanted `dot27` wordmark
+  with OS, desktop, CPU, RAM, root disk usage, battery percentage/charging status,
+  uptime, and current local time (`HH:mm:ss`). Logo and labels use the
+  current theme accent. Battery level/status and RAM/disk usage percentages use
+  green/yellow/red status colors; other values use distinct RGB colors from
+  the Tokyo Night palette.
+  RAM thresholds are 60/85% used, disk thresholds 70/90% used, and battery
+  thresholds 50/20% remaining. Charging/full is green; discharging is yellow
+  (red at 20% or below).
+  Layout adapts on each run: two columns at 92+ terminal columns, logo above
+  the details at 48–91, and a small wordmark with compact values below 48.
+  Open a new terminal after updating, or run `~/.local/bin/fastfetch-theme.sh`
+  from an existing shell. Battery information is omitted on machines without one.
+  It also runs once when opening an interactive terminal, tab or split, without
+  clearing the screen. Running `fastfetch` manually never clears the screen.
+- **Focus mode** (`Super+Ctrl+F`) hides the topbar and releases its reserved
+  space, sets all niri window opacities to 100%, uses simple 100–140ms compositor
+  animations (a short fade for opening/closing), disables blur and window shadows,
+  and uses 8px window corners with 2px gaps and borders (theme accent
+  for the active window, the same accent at reduced opacity for others).
+  Borders follow theme/wallpaper changes live. Shared shell animations run in
+  90–140ms, with 6–12px corner radii and no bounce on picker popups.
+  Toggle again to restore the normal config and previous topbar
+  visibility. The mode persists across shell/session restarts in
+  `~/.local/state/dot27/focus-mode.kdl`; this generated include takes precedence
+  over local appearance overrides while enabled. Application-drawn transparency
+  and decorations remain controlled by the application itself.
 - **App Launcher** (`Mod+Return`) searches installed apps and a set of system
   commands in one list: wallpaper/theme pickers, panel toggles, screenshot,
   noise suppression, and power actions (Lock, Sleep, Hibernate, Log Out,

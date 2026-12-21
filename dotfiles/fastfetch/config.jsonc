@@ -1,0 +1,28 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "source": "~/dot27/dotfiles/fastfetch/logo.txt",
+    "color": { "1": "#7aa2f7" },
+    "padding": { "top": 1, "right": 4 }
+  },
+  "display": {
+    "separator": "  ",
+    "key": { "width": 10 },
+    "color": { "keys": "#7aa2f7" },
+    "percent": {
+      "type": 9,
+      "color": { "green": "#9ece6a", "yellow": "#e0af68", "red": "#f7768e" }
+    }
+  },
+  "modules": [
+    { "type": "os", "key": "OS", "outputColor": "#f7768e", "format": "{name}" },
+    { "type": "wm", "key": "Desktop", "outputColor": "#ff9e64", "format": "{pretty-name} · {protocol-name}" },
+    { "type": "cpu", "key": "CPU", "outputColor": "#e0af68", "format": "{name}" },
+    { "type": "memory", "key": "RAM", "outputColor": "#9ece6a", "format": "{used} / {total} ({percentage})", "percent": { "green": 60, "yellow": 85 } },
+    { "type": "disk", "key": "Disk", "outputColor": "#7dcfff", "folders": "/", "format": "{size-used} / {size-total} ({size-percentage})", "percent": { "green": 70, "yellow": 90 } },
+    { "type": "battery", "key": "Battery", "outputColor": "#7aa2f7", "format": "{capacity} · {status}", "percent": { "green": 50, "yellow": 20 } },
+    { "type": "uptime", "key": "Uptime", "outputColor": "#bb9af7", "format": "{?days}{days}d {?}{hours}h {minutes}m" },
+    { "type": "datetime", "key": "Time", "outputColor": "#7dcfff", "format": "{hour-pretty}:{minute-pretty}:{second-pretty}" }
+  ]
+}
